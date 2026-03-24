@@ -1,8 +1,24 @@
 [project]
 name = "suitable-loop"
-version = "0.1.0"
+version = "0.1.1"
 description = "Local production engineering platform — semantic code analysis, git risk scoring, and log correlation via MCP"
+readme = "README.md"
+license = "MIT"
 requires-python = ">=3.11"
+authors = [
+    { name = "Johan Valentini Jensen", email = "johan@valentini.dk" },
+]
+keywords = ["mcp", "code-analysis", "production-engineering", "git", "python"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
 dependencies = [
     "mcp>=1.0.0",
     "networkx>=3.0",
@@ -15,6 +31,11 @@ dev = [
     "pytest>=8.0",
     "pytest-asyncio>=0.23",
 ]
+
+[project.urls]
+Homepage = "https://github.com/suitable-adventures/suitable-loop"
+Repository = "https://github.com/suitable-adventures/suitable-loop"
+"Bug Tracker" = "https://github.com/suitable-adventures/suitable-loop/issues"
 
 [project.scripts]
 suitable-loop = "suitable_loop.server:main"
