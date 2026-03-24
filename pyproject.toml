@@ -1,0 +1,24 @@
+[project]
+name = "suitable-loop"
+version = "0.1.0"
+description = "Local production engineering platform — semantic code analysis, git risk scoring, and log correlation via MCP"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.0.0",
+    "networkx>=3.0",
+    "gitpython>=3.1",
+    "radon>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[project.scripts]
+suitable-loop = "suitable_loop.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
