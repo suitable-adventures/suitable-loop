@@ -22,13 +22,13 @@ Create `.mcp.json` in your project root:
   "mcpServers": {
     "suitable-loop": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/suitable-adventures/suitable-loop", "suitable-loop"]
+      "args": ["suitable-loop"]
     }
   }
 }
 ```
 
-That's it. `uvx` handles cloning, caching, and running automatically — no manual install needed.
+That's it. `uvx` fetches the package from PyPI automatically — no manual install needed.
 
 > **Local development?** Point to a local checkout instead:
 > ```json
@@ -37,11 +37,12 @@ That's it. `uvx` handles cloning, caching, and running automatically — no manu
 
 ### 2. Install slash commands (optional)
 
-Copy the commands into your project for workflow shortcuts:
+Clone the repo and copy the commands into your project:
 
 ```bash
+git clone https://github.com/suitable-adventures/suitable-loop.git /tmp/suitable-loop
 mkdir -p .claude/commands
-cp -r /path/to/suitable-loop/.claude/commands/* .claude/commands/
+cp /tmp/suitable-loop/.claude/commands/* .claude/commands/
 ```
 
 ### 3. Restart Claude Code and start using it
@@ -65,6 +66,7 @@ cp -r /path/to/suitable-loop/.claude/commands/* .claude/commands/
 | `/debug-error <error or log path>` | Correlate an error/traceback to source code paths |
 | `/health-check` | Full assessment: complexity, coupling, churn trends, actionable recommendations |
 | `/trace-function <name>` | Map a function's callers, callees, complexity, and role in the system |
+| `/release [patch\|minor\|major]` | Bump version, tag, and publish a new release to PyPI |
 
 ## MCP Tools
 
